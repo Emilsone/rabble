@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { navLinks } from '../data/site.js';
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <Logo />
+
+    <nav class="nav" id="main-nav" data-nav>
+      <ul class="nav__list">
+        {navLinks.map((link) => (
+          <li>
+            <a class="nav__link" href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button class="button button--small header__wallet" type="button" data-wallet-button>
+      Connect wallet
+    </button>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+    </button>
+  </div>
+</header>

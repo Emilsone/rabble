@@ -1,0 +1,16 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import NftCard from './NftCard.astro';
+
+const { id, title, items } = Astro.props;
+---
+
+<section class="section" id={id}>
+  <div class="container">
+    <SectionHeader title={title} />
+
+    <div class="card-grid">
+      {items.map((item) => <NftCard {...item} />)}
+    </div>
+  </div>
+</section>

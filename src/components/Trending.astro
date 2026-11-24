@@ -1,0 +1,33 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import TrendingTable from './TrendingTable.astro';
+import { periods, defaultPeriod, trendingByPeriod } from '../data/trending.js';
+
+const items = trendingByPeriod[defaultPeriod];
+const half = items.length / 2;
+---
+
+<section class="section" id="trending">
+  <div class="container">
+    <SectionHeader title="Trending" linkLabel="View all">
+      <div class="tabs" role="tablist" aria-label="Time range">
+        {periods.map((period) => (
+          <button
+            class="tabs__button"
+            type="button"
+            role="tab"
+            aria-selected={period.id === defaultPeriod ? 'true' : 'false'}
+            data-period={period.id}
+          >
+            {period.label}
+          </button>
+        ))}
+      </div>
+    </SectionHeader>
+
+    <div class="trending" data-trending data-reveal>
+      <TrendingTable items={items.slice(0, half)} />
+      <TrendingTable items={items.slice(half)} startRank={half + 1} />
+    </div>
+  </div>
+</section>

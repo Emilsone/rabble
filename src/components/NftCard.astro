@@ -1,0 +1,22 @@
+---
+const { name, image, floor, volume, featured = false } = Astro.props;
+---
+
+<article class:list={['nft-card', { 'nft-card--featured': featured }]} data-reveal>
+  <div class="nft-card__media">
+    <img class="nft-card__image" src={image} alt={name} loading="lazy" width="276" height="284" />
+  </div>
+
+  <h3 class="nft-card__title">{name}</h3>
+
+  <dl class="nft-card__meta">
+    <div class="nft-card__stat">
+      <dt>Floor</dt>
+      <dd>{floor} ETH</dd>
+    </div>
+    <div class="nft-card__stat">
+      <dt>24h Volume</dt>
+      <dd>{volume} ETH</dd>
+    </div>
+  </dl>
+</article>

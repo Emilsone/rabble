@@ -1,0 +1,37 @@
+---
+const { items, startRank = 1 } = Astro.props;
+---
+
+<table class="trending-table">
+  <thead>
+    <tr>
+      <th scope="col">Rank</th>
+      <th scope="col">Collection</th>
+      <th scope="col">Floor price</th>
+      <th scope="col">Volume</th>
+    </tr>
+  </thead>
+  <tbody>
+    {items.map((item, index) => (
+      <tr data-trending-row={startRank + index - 1}>
+        <td>{startRank + index}.</td>
+        <td>
+          <span class="trending-table__collection">
+            <img
+              class="trending-table__thumb"
+              src={item.image}
+              alt=""
+              width="80"
+              height="70"
+              loading="lazy"
+              data-field="image"
+            />
+            <span class="trending-table__name" data-field="name">{item.name}</span>
+          </span>
+        </td>
+        <td data-field="floor">{item.floor} pol</td>
+        <td data-field="volume">{item.volume} ETH</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

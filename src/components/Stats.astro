@@ -1,0 +1,16 @@
+---
+import { stats } from '../data/site.js';
+---
+
+<section class="container" aria-label="Platform stats">
+  <ul class="stats" data-reveal>
+    {stats.map((stat) => (
+      <li class="stats__item">
+        <span class="stats__value" data-count={stat.value} data-suffix={stat.suffix}>
+          {stat.value}{stat.suffix}
+        </span>
+        <span class="stats__label">{stat.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>

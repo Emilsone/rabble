@@ -1,0 +1,16 @@
+---
+const { name, image, earnings, decorative = false } = Astro.props;
+---
+
+<a
+  class="creator"
+  href="#"
+  aria-hidden={decorative ? 'true' : undefined}
+  tabindex={decorative ? -1 : undefined}
+>
+  <img class="creator__avatar" src={image} alt="" width="76" height="76" loading="lazy" />
+  <span class="creator__info">
+    <span class="creator__name">{name}</span>
+    <span class="creator__earnings">{earnings} ETH</span>
+  </span>
+</a>

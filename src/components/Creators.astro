@@ -1,0 +1,27 @@
+---
+import CreatorPill from './CreatorPill.astro';
+import { creators } from '../data/creators.js';
+
+const half = Math.ceil(creators.length / 2);
+const rows = [creators.slice(0, half), creators.slice(half)];
+
+// Each row is repeated so the track stays wider than the screen while it loops.
+const COPIES = 4;
+const repeat = (row) => Array.from({ length: COPIES }, () => row).flat();
+---
+
+<section class="section creators" id="creators">
+  <h2 class="section-title section-title--center" data-reveal>Popular creators</h2>
+
+  <div class="creators__rows">
+    {rows.map((row, index) => (
+      <div class:list={['marquee', { 'marquee--reverse': index === 1 }]}>
+        <div class="marquee__track">
+          {repeat(row).map((creator, i) => (
+            <CreatorPill {...creator} decorative={i >= row.length} />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

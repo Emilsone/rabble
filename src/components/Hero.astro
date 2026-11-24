@@ -1,0 +1,18 @@
+---
+import NftCard from './NftCard.astro';
+import { heroNfts } from '../data/nfts.js';
+---
+
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">
+      <span class="hero__line">Discover, Collect, and Sell</span>
+      <span class="hero__line">Extraordinary NFTs</span>
+    </h1>
+    <p class="hero__subtitle">Your gateway to the decentralized digital art world.</p>
+
+    <div class="hero__cards">
+      {heroNfts.map((nft) => <NftCard {...nft} />)}
+    </div>
+  </div>
+</section>
