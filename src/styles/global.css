@@ -29,7 +29,7 @@
   --color-input: #dcdde1;
   --color-glow: rgba(10, 111, 231, 0.45);
 
-  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Libre Baskerville', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
   --container-width: 1240px;
@@ -152,7 +152,7 @@ main {
 }
 
 .section-title {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 34px;
   font-weight: 500;
   line-height: 1.2;
@@ -185,7 +185,7 @@ main {
 }
 
 .logo {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 38px;
   font-weight: 500;
   line-height: 1;
@@ -361,7 +361,7 @@ main {
   text-wrap: balance;
   font-family: var(--font-display);
   font-size: 58px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.17;
   letter-spacing: -0.015em;
 }
@@ -459,7 +459,7 @@ main {
 
 .nft-card__title {
   margin: 22px 0 36px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
@@ -508,7 +508,7 @@ main {
 }
 
 .stats__value {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 42px;
   font-weight: 500;
   line-height: 1.1;
@@ -594,7 +594,7 @@ main {
 }
 
 .creator__name {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 500;
   line-height: 1.1;
@@ -740,7 +740,7 @@ main {
   max-width: 420px;
   font-family: var(--font-display);
   font-size: 56px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.17;
   letter-spacing: -0.01em;
 }
@@ -780,7 +780,7 @@ main {
 
 .newsletter__title {
   max-width: 400px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 34px;
   font-weight: 500;
   line-height: 1.25;
@@ -981,17 +981,17 @@ main {
   animation: reveal 0.8s var(--ease-out) var(--delay, 0ms) both;
 }
 
-.hero__cards > :nth-child(2),
-.card-grid > :nth-child(2) {
+.hero__cards> :nth-child(2),
+.card-grid> :nth-child(2) {
   --delay: 100ms;
 }
 
-.hero__cards > :nth-child(3),
-.card-grid > :nth-child(3) {
+.hero__cards> :nth-child(3),
+.card-grid> :nth-child(3) {
   --delay: 200ms;
 }
 
-.card-grid > :nth-child(4) {
+.card-grid> :nth-child(4) {
   --delay: 300ms;
 }
 
@@ -1000,6 +1000,7 @@ main {
     opacity: 0;
     translate: 0 32px;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
@@ -1011,6 +1012,7 @@ main {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1018,10 +1020,12 @@ main {
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-14px);
   }
@@ -1031,6 +1035,7 @@ main {
   from {
     opacity: 0.75;
   }
+
   to {
     opacity: 1;
   }
@@ -1046,6 +1051,7 @@ main {
   from {
     transform: scale(1) translateY(0);
   }
+
   to {
     transform: scale(1.06) translateY(-18px);
   }
@@ -1061,9 +1067,11 @@ main {
   25% {
     transform: translateX(-6px);
   }
+
   50% {
     transform: translateX(5px);
   }
+
   75% {
     transform: translateX(-3px);
   }
@@ -1096,7 +1104,7 @@ main {
     gap: 0;
   }
 
-  .trending-table + .trending-table thead {
+  .trending-table+.trending-table thead {
     display: none;
   }
 
@@ -1171,7 +1179,7 @@ main {
   }
 
   .nav__link {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 28px;
   }
 
