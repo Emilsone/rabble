@@ -4,7 +4,8 @@
    2. Reset           7. NFT card        12. Newsletter
    3. Base            8. Stats           13. Footer
    4. Utilities       9. Creators        14. Toast
-   5. Header         10. Trending        15. Animations / responsive
+   5. Header          10. Trending       15. Favourites,countdowns,prices 
+   16. Explore page   17. NFT detail page 18. Animations / responsive
    ========================================================================== */
 
 /* 1. Tokens
@@ -63,6 +64,7 @@ svg {
 }
 
 input,
+select,
 button {
   font: inherit;
   color: inherit;
@@ -420,6 +422,7 @@ main {
 
 .nft-card {
   padding: 16px;
+  position: relative;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
   background-color: var(--color-surface);
@@ -442,6 +445,7 @@ main {
 
 .nft-card__media {
   overflow: hidden;
+  position: relative;
   border-radius: 10px;
   aspect-ratio: 276 / 284;
 }
@@ -970,7 +974,240 @@ main {
   transform: translate(-50%, 0);
 }
 
-/* 15. Animations
+/* 15. Favourites, countdowns and prices
+   ========================================================================== */
+
+.nft-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.nft-card__countdown {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(26, 28, 32, 0.75);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.usd-price:empty {
+  display: none;
+}
+
+.nft-card__stat .usd-price,
+.nft-detail__stat .usd-price {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.favourite-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(26, 28, 32, 0.65);
+  backdrop-filter: blur(6px);
+  color: var(--color-text);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.favourite-button:hover {
+  background-color: rgba(26, 28, 32, 0.9);
+  transform: scale(1.08);
+}
+
+.favourite-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.favourite-button[aria-pressed='true'] {
+  color: #ff4d6d;
+}
+
+.favourite-button[aria-pressed='true'] svg {
+  fill: currentColor;
+  animation: pop 0.35s var(--ease-out);
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* 16. Explore page
+   ========================================================================== */
+
+.explore__title {
+  margin-bottom: 28px;
+}
+
+.explore__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.explore__search,
+.explore__sort {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface);
+  font-size: 13px;
+  transition: border-color 0.25s ease;
+}
+
+.explore__search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.explore__search::placeholder {
+  color: var(--color-muted);
+}
+
+.explore__search:focus,
+.explore__sort:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.explore__sort option {
+  background-color: var(--color-bg);
+}
+
+.explore__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.explore__toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+.explore__empty {
+  padding: 64px 0;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* 17. NFT detail page
+   ========================================================================== */
+
+.nft-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px;
+}
+
+.nft-detail__media {
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+.nft-detail__image {
+  width: 100%;
+  aspect-ratio: 276 / 284;
+  object-fit: cover;
+}
+
+.nft-detail__back {
+  font-size: 13px;
+  color: var(--color-muted);
+  transition: color 0.25s ease;
+}
+
+.nft-detail__back:hover {
+  color: var(--color-text);
+}
+
+.nft-detail__title {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.nft-detail__creator {
+  margin-top: 8px;
+  color: var(--color-primary-hover);
+}
+
+.nft-detail__description {
+  max-width: 480px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nft-detail__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 32px 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background-color: var(--color-surface);
+}
+
+.nft-detail__stat dt {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.nft-detail__stat dd {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.nft-detail .favourite-button {
+  position: static;
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 860px) {
+  .nft-detail {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .nft-detail__title {
+    font-size: 36px;
+  }
+}
+/* 18. Animations
    ========================================================================== */
 
 [data-reveal] {

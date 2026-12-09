@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import NftCard from "../components/NftCard.astro";
+import { allNfts } from "../data/nfts.js";
+---
+
+<BaseLayout title="Explore — Rabble">
+    <Header />
+    <main class="section">
+        <div class="container">
+            <h1 class="section-title explore__title">Explore</h1>
+
+            <div class="explore__toolbar">
+                <label class="visually-hidden" for="explore-search"
+                    >Search NFTs</label
+                >
+                <input
+                    class="explore__search"
+                    id="explore-search"
+                    type="search"
+                    placeholder="Search by name"
+                    data-explore-search
+                />
+
+                <label class="visually-hidden" for="explore-sort">Sort by</label
+                >
+                <select
+                    class="explore__sort"
+                    id="explore-sort"
+                    data-explore-sort
+                >
+                    <option value="default">Sort: Featured</option>
+                    <option value="floor-asc">Floor: low to high</option>
+                    <option value="floor-desc">Floor: high to low</option>
+                    <option value="volume-desc">Volume: high to low</option>
+                </select>
+
+                <label class="explore__toggle">
+                    <input type="checkbox" data-explore-favourites />
+                    Favourites only
+                </label>
+            </div>
+
+            <div class="card-grid" data-explore-grid>
+                {allNfts.map((nft) => <NftCard {...nft} />)}
+            </div>
+
+            <p class="explore__empty" data-explore-empty hidden>
+                No NFTs match your search.
+            </p>
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>

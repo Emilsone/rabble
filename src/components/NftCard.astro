@@ -1,18 +1,48 @@
 ---
-const { name, image, floor, volume, featured = false } = Astro.props;
+import FavouriteButton from "./FavouriteButton.astro";
+
+const {
+  slug,
+  name,
+  image,
+  floor,
+  volume,
+  endsAt,
+  featured = false,
+} = Astro.props;
 ---
 
-<article class:list={['nft-card', { 'nft-card--featured': featured }]} data-reveal>
+<article
+  class:list={["nft-card", { "nft-card--featured": featured }]}
+  data-reveal
+  data-explore-item
+  data-slug={slug}
+  data-name={name.toLowerCase()}
+  data-floor={floor}
+  data-volume={volume}
+>
   <div class="nft-card__media">
-    <img class="nft-card__image" src={image} alt={name} loading="lazy" width="276" height="284" />
+    <img
+      class="nft-card__image"
+      src={image}
+      alt={name}
+      loading="lazy"
+      width="276"
+      height="284"
+    />
+    <FavouriteButton slug={slug} name={name} />
+    {endsAt && <span class="nft-card__countdown" data-countdown={endsAt} />}
   </div>
 
-  <h3 class="nft-card__title">{name}</h3>
+  <h3 class="nft-card__title">
+    <a class="nft-card__link" href={`/nft/${slug}`}>{name}</a>
+  </h3>
 
   <dl class="nft-card__meta">
     <div class="nft-card__stat">
       <dt>Floor</dt>
       <dd>{floor} ETH</dd>
+      <dd class="usd-price" data-usd={floor}></dd>
     </div>
     <div class="nft-card__stat">
       <dt>24h Volume</dt>

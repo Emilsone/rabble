@@ -1,8 +1,8 @@
 export const navLinks = [
-  { label: 'Explore', href: '#drops' },
-  { label: 'Community', href: '#creators' },
-  { label: 'How it works', href: '#join' },
-  { label: 'Collection', href: '#collections' },
+  { label: 'Explore', href: '/explore' },
+  { label: 'Community', href: '/#creators' },
+  { label: 'How it works', href: '/#join' },
+  { label: 'Collection', href: '/#collections' },
 ];
 
 export const stats = [
@@ -16,9 +16,9 @@ export const footerColumns = [
   {
     title: 'Marketplace',
     links: [
-      { label: 'Explore', href: '#drops' },
-      { label: 'Community', href: '#creators' },
-      { label: 'Collection', href: '#collections' },
+      { label: 'Explore', href: '/explore' },
+      { label: 'Community', href: '/#creators' },
+      { label: 'Collection', href: '/#collections' },
     ],
   },
   {

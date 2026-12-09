@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import FavouriteButton from "../../components/FavouriteButton.astro";
+import { allNfts } from "../../data/nfts.js";
+
+export function getStaticPaths() {
+    return allNfts.map((nft) => ({
+        params: { slug: nft.slug },
+        props: { nft },
+    }));
+}
+
+const { nft } = Astro.props;
+---
+
+<BaseLayout title={`${nft.name} — Rabble`} description={nft.description}>
+    <Header />
+    <main class="section">
+        <div class="container nft-detail">
+            <div class="nft-detail__media">
+                <img
+                    class="nft-detail__image"
+                    src={nft.image}
+                    alt={nft.name}
+                    width="552"
+                    height="568"
+                />
+            </div>
+
+            <div class="nft-detail__info">
+                <a class="nft-detail__back" href="/explore">← Back to explore</a
+                >
+                <h1 class="nft-detail__title">{nft.name}</h1>
+                <p class="nft-detail__creator">by {nft.creator}</p>
+                <p class="nft-detail__description">{nft.description}</p>
+
+                <dl class="nft-detail__stats">
+                    <div class="nft-detail__stat">
+                        <dt>Floor</dt>
+                        <dd>{nft.floor} ETH</dd>
+                        <dd class="usd-price" data-usd={nft.floor}></dd>
+                    </div>
+                    <div class="nft-detail__stat">
+                        <dt>24h Volume</dt>
+                        <dd>{nft.volume} ETH</dd>
+                    </div>
+                    {
+                        nft.endsAt && (
+                            <div class="nft-detail__stat">
+                                <dt>Drop ends in</dt>
+                                <dd data-countdown={nft.endsAt} />
+                            </div>
+                        )
+                    }
+                </dl>
+
+                <FavouriteButton slug={nft.slug} name={nft.name} />
+            </div>
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
