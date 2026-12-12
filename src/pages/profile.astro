@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import NftCard from "../components/NftCard.astro";
+import { allNfts } from "../data/nfts.js";
+---
+
+<BaseLayout title="Your profile — Rabble">
+    <Header />
+    <main class="section">
+        <div class="container" data-profile>
+            <h1 class="section-title profile__title">Your profile</h1>
+
+            <p class="profile__message" data-profile-loading>
+                Checking your wallet…
+            </p>
+
+            <div class="profile__message" data-profile-login hidden>
+                <p>Connect your wallet to see your profile and favourites.</p>
+                <button class="button" type="button" data-profile-login-button
+                    >Connect wallet</button
+                >
+            </div>
+
+            <div data-profile-content hidden>
+                <div class="profile__wallet">
+                    <span class="profile__label">Wallet address</span>
+                    <code class="profile__address" data-profile-address></code>
+
+                    <div class="profile__actions">
+                        <button
+                            class="button button--small"
+                            type="button"
+                            data-profile-copy>Copy address</button
+                        >
+                        <a
+                            class="button button--small button--outline"
+                            target="_blank"
+                            rel="noopener"
+                            data-profile-etherscan
+                        >
+                            View on Etherscan
+                        </a>
+                        <button
+                            class="profile__logout"
+                            type="button"
+                            data-profile-logout>Log out</button
+                        >
+                    </div>
+                </div>
+
+                <h2 class="section-title profile__subtitle">Your favourites</h2>
+
+                <div class="card-grid" data-profile-favourites>
+                    {allNfts.map((nft) => <NftCard {...nft} />)}
+                </div>
+
+                <p class="profile__message" data-profile-empty hidden>
+                    You haven't favourited any NFTs yet. <a
+                        class="profile__link"
+                        href="/explore">Browse Explore</a
+                    >
+                </p>
+            </div>
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>

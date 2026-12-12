@@ -1,10 +1,23 @@
+import { useEffect } from 'react';
 import { PrivyProvider, usePrivy } from '@privy-io/react-auth';
+import { setWalletState } from '../scripts/wallet-state.js';
 
 const shortenAddress = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
 
 function ConnectButton() {
     const { ready, authenticated, user, login, logout } = usePrivy();
     const address = user?.wallet?.address;
+
+    useEffect(() => {
+        if (!ready) return;
+
+        setWalletState({
+            status: authenticated ? 'connected' : 'disconnected',
+            address: address ?? null,
+            login,
+            logout,
+        });
+    }, [ready, authenticated, address, login, logout]);
 
     if (!ready) {
         return (
@@ -16,14 +29,9 @@ function ConnectButton() {
 
     if (authenticated) {
         return (
-            <button
-                className="button button--small header__wallet is-connected"
-                type="button"
-                onClick={logout}
-                title={address}
-            >
-                {address ? shortenAddress(address) : 'Log out'}
-            </button>
+            <a className="button button--small header__wallet is-connected" href="/profile" title={address}>
+                {address ? shortenAddress(address) : 'Profile'}
+            </a>
         );
     }
 

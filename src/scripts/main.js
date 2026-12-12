@@ -7,6 +7,7 @@ import { initFavourites } from './favourites.js';
 import { initExplore } from './explore.js';
 import { initCountdowns } from './countdown.js';
 import { initPrices } from './prices.js';
+import { initProfile } from './profile.js';
 
 initHeader();
 initReveal();
@@ -17,3 +18,4 @@ initFavourites();
 initExplore();
 initCountdowns();
 initPrices();
+initProfile();
