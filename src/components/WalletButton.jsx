@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 import { PrivyProvider, usePrivy } from '@privy-io/react-auth';
 import { setWalletState } from '../scripts/wallet-state.js';
-
-const shortenAddress = (address) => `${address.slice(0, 6)}…${address.slice(-4)}`;
+import AccountMenu from './AccountMenu.jsx';
 
 function ConnectButton() {
     const { ready, authenticated, user, login, logout } = usePrivy();
@@ -28,11 +27,7 @@ function ConnectButton() {
     }
 
     if (authenticated) {
-        return (
-            <a className="button button--small header__wallet is-connected" href="/profile" title={address}>
-                {address ? shortenAddress(address) : 'Profile'}
-            </a>
-        );
+        return <AccountMenu address={address} />;
     }
 
     return (

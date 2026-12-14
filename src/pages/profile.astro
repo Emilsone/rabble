@@ -42,11 +42,6 @@ import { allNfts } from "../data/nfts.js";
                         >
                             View on Etherscan
                         </a>
-                        <button
-                            class="profile__logout"
-                            type="button"
-                            data-profile-logout>Log out</button
-                        >
                     </div>
                 </div>
 
@@ -62,6 +57,22 @@ import { allNfts } from "../data/nfts.js";
                         href="/explore">Browse Explore</a
                     >
                 </p>
+
+                <h2 class="section-title profile__subtitle">Account</h2>
+
+                <div class="profile__account">
+                    <p class="profile__account-text">
+                        Log out of Rabble on this device. Your favourites stay
+                        saved in this browser.
+                    </p>
+                    <button
+                        class="button button--small button--danger"
+                        type="button"
+                        data-profile-logout
+                    >
+                        Log out
+                    </button>
+                </div>
             </div>
         </div>
     </main>
