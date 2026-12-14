@@ -1,6 +1,6 @@
 import { onWalletChange } from './wallet-state.js';
 import { getFavourites } from './favourites.js';
-import { showToast } from './toast.js';
+import { showToast, queueToast } from './toast.js';
 
 export function initProfile() {
     const profile = document.querySelector('[data-profile]');
@@ -12,9 +12,11 @@ export function initProfile() {
     const address = profile.querySelector('[data-profile-address]');
     const etherscan = profile.querySelector('[data-profile-etherscan]');
     const copyButton = profile.querySelector('[data-profile-copy]');
+    const logoutButton = profile.querySelector('[data-profile-logout]');
     const emptyMessage = profile.querySelector('[data-profile-empty]');
     const cards = [...profile.querySelectorAll('[data-profile-favourites] [data-slug]')];
     let wallet = {};
+    let isLoggingOut = false;
 
     const showFavourites = () => {
         const favourites = getFavourites();
@@ -31,6 +33,8 @@ export function initProfile() {
 
     onWalletChange((state) => {
         wallet = state;
+        if (isLoggingOut) return;
+
         loading.hidden = state.status !== 'loading';
         loginBox.hidden = state.status !== 'disconnected';
         content.hidden = state.status !== 'connected';
@@ -42,7 +46,23 @@ export function initProfile() {
     });
 
     profile.querySelector('[data-profile-login-button]').addEventListener('click', () => wallet.login?.());
-    profile.querySelector('[data-profile-logout]').addEventListener('click', () => wallet.logout?.());
+
+    logoutButton.addEventListener('click', async () => {
+        isLoggingOut = true;
+        logoutButton.disabled = true;
+        logoutButton.textContent = 'Logging out…';
+
+        try {
+            await wallet.logout();
+            queueToast("You've been logged out.");
+            window.location.assign('/');
+        } catch {
+            isLoggingOut = false;
+            logoutButton.disabled = false;
+            logoutButton.textContent = 'Log out';
+            showToast('Could not log out. Please try again.');
+        }
+    });
 
     copyButton.addEventListener('click', async () => {
         try {

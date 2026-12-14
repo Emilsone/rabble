@@ -8,6 +8,7 @@ import { initExplore } from './explore.js';
 import { initCountdowns } from './countdown.js';
 import { initPrices } from './prices.js';
 import { initProfile } from './profile.js';
+import { showQueuedToast } from './toast.js';
 
 initHeader();
 initReveal();
@@ -19,3 +20,4 @@ initExplore();
 initCountdowns();
 initPrices();
 initProfile();
+showQueuedToast();
